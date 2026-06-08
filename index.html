@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>하수클린24 - 속 시원한 배관 해결사</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Jua & Nunito -->
+    <link href="https://fonts.googleapis.com/css2?family=Jua&family=Nanum+Gothic+Coding:wght@700&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Jua', 'Nunito', sans-serif;
+            background-color: #f0f9ff;
+        }
+        /* 커스텀 키프레임 애니메이션 */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(2deg); }
+        }
+        @keyframes bubbleUp {
+            0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-8deg); }
+            75% { transform: rotate(8deg); }
+        }
+        @keyframes pulse-gentle {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+        .animate-wiggle-hover:hover {
+            animation: wiggle 0.5s ease-in-out infinite;
+        }
+        .animate-pulse-gentle {
+            animation: pulse-gentle 2s ease-in-out infinite;
+        }
+        .bubble {
+            position: absolute;
+            bottom: -50px;
+            background-color: rgba(14, 165, 233, 0.15);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: bubbleUp 10s infinite linear;
+        }
+        /* 터치 반응형 햅틱 느낌 애니메이션 */
+        .active-touch-scale:active {
+            transform: scale(0.95);
+        }
+        /* 스크롤바 디자인 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e0f2fe;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #38bdf8;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="text-slate-800 overflow-x-hidden pb-24 md:pb-0">
+
+    <!-- 상단 둥글둥글 헤더 -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b-4 border-sky-100 shadow-sm transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+            <!-- 로고 영역 -->
+            <a href="#" class="flex items-center gap-2 group">
+                <div class="w-12 h-12 bg-sky-400 rounded-full flex items-center justify-center shadow-md group-hover:scale-110 transition-transform duration-300">
+                    <!-- 귀여운 물방울 캐릭터 SVG -->
+                    <svg viewBox="0 0 100 100" class="w-9 h-9 fill-white animate-pulse-gentle">
+                        <path d="M50 15 C30 45 20 60 20 75 A30 30 0 0 0 80 75 C80 60 70 45 50 15 Z" />
+                        <!-- 캐릭터 얼굴 -->
+                        <circle cx="42" cy="65" r="4" fill="#1e293b"/>
+                        <circle cx="58" cy="65" r="4" fill="#1e293b"/>
+                        <circle cx="44" cy="63" r="1.5" fill="white"/>
+                        <circle cx="60" cy="63" r="1.5" fill="white"/>
+                        <!-- 입 -->
+                        <path d="M 46 72 Q 50 76 54 72" stroke="#1e293b" stroke-width="3" fill="none" stroke-linecap="round"/>
+                        <!-- 볼터치 -->
+                        <ellipse cx="36" cy="69" rx="3" ry="1.5" fill="#f43f5e" opacity="0.6"/>
+                        <ellipse cx="64" cy="69" rx="3" ry="1.5" fill="#f43f5e" opacity="0.6"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-black text-sky-500 tracking-tight flex items-baseline gap-1">
+                        하수클린<span class="text-amber-500 text-3xl">24</span>
+                    </h1>
+                    <p class="text-[10px] text-sky-400 font-sans tracking-widest -mt-1 font-bold">DRAIN CLEAN SERVICE</p>
+                </div>
+            </a>
+
+            <!-- 메뉴 (데스크탑 전용) -->
+            <nav class="hidden md:flex gap-8 text-lg text-slate-600 font-bold items-center">
+                <a href="#services" class="hover:text-sky-500 transition-colors">해결 서비스</a>
+                <a href="#about" class="hover:text-sky-500 transition-colors">왜 하수클린24일까?</a>
+                <a href="#estimate" class="hover:text-sky-500 transition-colors">방문견적 신청</a>
+                <a href="#process" class="hover:text-sky-500 transition-colors">진행 과정</a>
+            </nav>
+
+            <!-- 긴급 연락처 버튼 (항상 통통 튐) -->
+            <a href="tel:010-9540-9545" class="bg-amber-400 hover:bg-amber-500 text-slate-900 px-5 py-2.5 rounded-full font-black text-base flex items-center gap-2 shadow-[0_4px_0_#d97706] active:translate-y-1 active:shadow-none transition-all duration-150 animate-pulse-gentle">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 animate-bounce" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+                <span class="hidden sm:inline">24시 상담전화: </span>010-9540-9545
+            </a>
+        </div>
+    </header>
+
+    <!-- 배경에 둥실둥실 떠오르는 물방울 효과 장치 -->
+    <div id="bubble-container" class="absolute inset-0 overflow-hidden pointer-events-none z-0"></div>
+
+    <!-- HERO SECTION: 밝고 환한 메인 배너 -->
+    <section class="relative bg-gradient-to-b from-sky-100 to-sky-50 py-12 lg:py-20 overflow-hidden z-10">
+        <!-- 배경 데코 (구름/물방울 형태) -->
+        <div class="absolute bottom-0 left-0 right-0 h-16 bg-white" style="border-radius: 100% 100% 0 0 / 100% 100% 0 0;"></div>
+        
+        <div class="max-w-6xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <!-- 메인 카피 및 캐릭터 일러스트 -->
+            <div class="text-center lg:text-left">
+                <span class="inline-block bg-sky-200 text-sky-800 text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full mb-4 shadow-sm">
+                    ✨ 서울 · 경기 · 인천 전지역 24시간 언제나 출동 대기!
+                </span>
+                <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-slate-800 leading-tight mb-6">
+                    막힌 곳은 뚫고!<br>
+                    <span class="text-sky-500 relative">노후 수전은 싹! 
+                        <span class="absolute bottom-1 left-0 w-full h-3 bg-amber-200 -z-10 rounded-full"></span>
+                    </span><br>
+                    기분 좋게 바꿔드립니다!
+                </h2>
+                <p class="text-base sm:text-lg md:text-xl text-slate-600 font-medium mb-8 leading-relaxed">
+                    변기막힘, 싱크대막힘, 노후 수전 교체부터 배관 고압세척까지!<br>
+                    과잉 청구 없이 <strong class="text-amber-500 font-black">현장 맞춤 무료 견적</strong>으로 정직하게 해결합니다.
+                </p>
+
+                <!-- 대형 연락처 카드 -->
+                <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                    <a href="tel:010-9540-9545" class="active-touch-scale bg-sky-500 hover:bg-sky-600 text-white text-lg sm:text-xl px-6 sm:px-8 py-4 rounded-3xl font-black shadow-[0_5px_0_#0284c7] hover:shadow-[0_4px_0_#0284c7] active:translate-y-1 active:shadow-none transition-all flex items-center justify-center gap-3">
+                        <!-- 전화기 아이콘 -->
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 animate-bounce" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                        </svg>
+                        지금 바로 빠른 전화 연결!
+                    </a>
+                    <a href="#estimate" class="active-touch-scale bg-emerald-400 hover:bg-emerald-500 text-white text-lg sm:text-xl px-6 sm:px-8 py-4 rounded-3xl font-black shadow-[0_5px_0_#059669] hover:shadow-[0_4px_0_#059669] active:translate-y-1 active:shadow-none transition-all flex items-center justify-center gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+                        </svg>
+                        무료 방문견적 신청
+                    </a>
+                </div>
+            </div>
+
+            <!-- 귀여운 캐릭터 & 역동적인 애니메이션 그래픽 -->
+            <div class="relative flex justify-center items-center">
+                <!-- 뒤쪽 회전하는 후광 효과 -->
+                <div class="absolute w-72 h-72 md:w-96 md:h-96 bg-amber-200/50 rounded-full filter blur-xl animate-pulse"></div>
+                <div class="absolute w-64 h-64 md:w-80 md:h-80 border-4 border-dashed border-sky-300 rounded-full animate-[spin_20s_linear_infinite] opacity-60"></div>
+                
+                <!-- 메인 마스코트 일러스트 (SVG 조합) -->
+                <div class="relative animate-float z-10 w-64 h-64 md:w-80 md:h-80 flex items-center justify-center">
+                    <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-2xl">
+                        <!-- 귀여운 파란 물방울 배관공 캐릭터 -->
+                        <path d="M100 20 C60 70 40 95 40 125 A60 60 0 0 0 160 125 C160 95 140 70 100 20 Z" fill="#38bdf8" />
+                        
+                        <!-- 귀여운 노란색 작업 헬멧 -->
+                        <path d="M45 105 C45 70 155 70 155 105 Z" fill="#fbbf24" stroke="#d97706" stroke-width="4"/>
+                        <rect x="92" y="65" width="16" height="15" rx="3" fill="#fbbf24" stroke="#d97706" stroke-width="4" />
+                        <!-- 헬멧 전등 -->
+                        <circle cx="100" cy="73" r="4" fill="#fff" />
+                        
+                        <!-- 눈뭉치 -->
+                        <circle cx="80" cy="125" r="7" fill="#1e293b"/>
+                        <circle cx="120" cy="125" r="7" fill="#1e293b"/>
+                        <circle cx="83" cy="122" r="2.5" fill="white"/>
+                        <circle cx="123" cy="122" r="2.5" fill="white"/>
+                        <!-- 볼터치 -->
+                        <ellipse cx="70" cy="132" rx="6" ry="3" fill="#f43f5e" opacity="0.6"/>
+                        <ellipse cx="130" cy="132" rx="6" ry="3" fill="#f43f5e" opacity="0.6"/>
+                        <!-- 입 -->
+                        <path d="M 94 136 Q 100 144 106 136" stroke="#1e293b" stroke-width="4" fill="none" stroke-linecap="round"/>
+                        
+                        <!-- 반짝반짝 세척 효과 스타 -->
+                        <path d="M 30 50 L 33 58 L 41 61 L 33 64 L 30 72 L 27 64 L 19 61 L 27 58 Z" fill="#fbbf24" class="animate-bounce" style="animation-delay: 0.5s;" />
+                        <path d="M 170 80 L 172 85 L 177 87 L 172 89 L 170 94 L 168 89 L 163 87 L 168 85 Z" fill="#fbbf24" class="animate-bounce" style="animation-delay: 1s;" />
+
+                        <!-- 캐릭터가 들고있는 렌치 장비 -->
+                        <g transform="translate(130, 130) rotate(-15)">
+                            <rect x="0" y="5" width="35" height="12" rx="3" fill="#94a3b8" />
+                            <circle cx="35" cy="11" r="10" fill="#64748b" />
+                            <path d="M 33 11 L 43 11" stroke="#f1f5f9" stroke-width="4"/>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 특장점 포인트 배너 (3단 구성) -->
+    <section class="bg-white py-10 -mt-2 relative z-20">
+        <div class="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="flex items-center gap-4 bg-sky-50 border-2 border-sky-100 p-5 rounded-3xl">
+                <div class="w-14 h-14 bg-sky-400 rounded-2xl flex items-center justify-center shrink-0 text-3xl shadow-sm text-white">⚡</div>
+                <div>
+                    <h4 class="font-black text-xl text-slate-800">수도권 전지역 긴급출동</h4>
+                    <p class="text-sm text-slate-500">서울, 경기, 인천 가장 빠른 기사님 매칭</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-4 bg-emerald-50 border-2 border-emerald-100 p-5 rounded-3xl">
+                <div class="w-14 h-14 bg-emerald-400 rounded-2xl flex items-center justify-center shrink-0 text-3xl shadow-sm text-white">🔍</div>
+                <div>
+                    <h4 class="font-black text-xl text-slate-800">무료 방문 정밀진단</h4>
+                    <p class="text-sm text-slate-500">직접 눈으로 보는 맞춤 무료 견적 제시</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-4 bg-amber-50 border-2 border-amber-100 p-5 rounded-3xl">
+                <div class="w-14 h-14 bg-amber-400 rounded-2xl flex items-center justify-center shrink-0 text-3xl shadow-sm text-white">🏆</div>
+                <div>
+                    <h4 class="font-black text-xl text-slate-800">100% 안심 A/S 보장</h4>
+                    <p class="text-sm text-slate-500">확실한 해결과 꼼꼼한 사후 관리 약속</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION: 귀여운 서비스 리스트 -->
+    <section id="services" class="bg-sky-50/50 py-16 md:py-24 relative">
+        <div class="max-w-6xl mx-auto px-4">
+            <!-- 섹션 헤더 -->
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-sky-500 text-lg font-extrabold tracking-widest block mb-2">SERVICES</span>
+                <h3 class="text-3xl md:text-4xl lg:text-5xl font-black text-slate-800 leading-tight">
+                    배관에 관한 모든 고민,<br>
+                    <span class="text-sky-500">하수클린24</span>가 신속히 해결해요!
+                </h3>
+                <div class="w-24 h-2 bg-amber-400 rounded-full mx-auto mt-4"></div>
+            </div>
+
+            <!-- 서비스 카드 그리드 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- 카드 1: 하수구 막힘 (싱막 / 변막) -->
+                <div class="bg-white border-4 border-sky-100 rounded-3xl p-6 shadow-xl hover:-translate-y-3 transition-all duration-300 flex flex-col items-center text-center group">
+                    <div class="w-24 h-24 bg-sky-100 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 animate-wiggle-hover">
+                        <!-- 귀여운 뚫어뻥 & 변기 SVG -->
+                        <svg viewBox="0 0 100 100" class="w-16 h-16 fill-sky-500">
+                            <path d="M30 65 L30 55 C30 40 45 35 50 35 C55 35 70 40 70 55 L70 65" stroke="#38bdf8" stroke-width="4" fill="none"/>
+                            <path d="M25 65 H75 V75 Q75 85 65 85 H35 Q25 85 25 75 Z" />
+                            <rect x="42" y="15" width="16" height="30" rx="3" fill="#f59e0b"/>
+                            <path d="M32 45 H68 V52 H32 Z" fill="#ef4444" rx="2"/>
+                        </svg>
+                    </div>
+                    <h4 class="text-2xl font-black text-slate-800 mb-2">하수구 · 변기 막힘</h4>
+                    <p class="text-slate-500 text-base leading-relaxed mb-4">
+                        싱크대 막힘(싱막), 변기 막힘(변막) 등 배관 내 이물질을 최첨단 석션기와 관통기로 확실하게 시원하게 뚫어냅니다!
+                    </p>
+                    <span class="mt-auto bg-sky-100 text-sky-600 font-extrabold px-4 py-1.5 rounded-full text-sm group-hover:bg-sky-500 group-hover:text-white transition-colors">
+                        #싱막 #변막 #즉시해결
+                    </span>
+                </div>
+
+                <!-- 카드 2: 수전 교체 -->
+                <div class="bg-white border-4 border-amber-100 rounded-3xl p-6 shadow-xl hover:-translate-y-3 transition-all duration-300 flex flex-col items-center text-center group">
+                    <div class="w-24 h-24 bg-amber-100 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 animate-wiggle-hover">
+                        <!-- 귀여운 수도꼭지 SVG -->
+                        <svg viewBox="0 0 100 100" class="w-16 h-16 fill-amber-500">
+                            <path d="M30 50 H65 C75 50 75 30 65 30 H60 V25 Q60 20 55 20 Q50 20 50 25 V30 H30 Z" />
+                            <circle cx="40" cy="50" r="8" />
+                            <!-- 물방울 모양 -->
+                            <path d="M40 65 C35 75 30 80 30 85 A10 10 0 0 0 50 85 C50 80 45 75 40 65 Z" fill="#38bdf8"/>
+                        </svg>
+                    </div>
+                    <h4 class="text-2xl font-black text-slate-800 mb-2">싱크대 · 욕실 수전</h4>
+                    <p class="text-slate-500 text-base leading-relaxed mb-4">
+                        낡고 녹슬어 물이 뚝뚝 떨어지는 주방 싱크대 수전, 세면대 수전, 샤워기 수전을 물샘 없이 아주 깔끔하게 새 제품으로 교체해 드려요.
+                    </p>
+                    <span class="mt-auto bg-amber-100 text-amber-600 font-extrabold px-4 py-1.5 rounded-full text-sm group-hover:bg-amber-500 group-hover:text-white transition-colors">
+                        #물샘방지 #수전교체
+                    </span>
+                </div>
+
+                <!-- 카드 3: 변기 교체 / 부속 교체 -->
+                <div class="bg-white border-4 border-emerald-100 rounded-3xl p-6 shadow-xl hover:-translate-y-3 transition-all duration-300 flex flex-col items-center text-center group">
+                    <div class="w-24 h-24 bg-emerald-100 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 animate-wiggle-hover">
+                        <!-- 귀여운 변기 SVG -->
+                        <svg viewBox="0 0 100 100" class="w-15 h-15 fill-emerald-500">
+                            <!-- 물탱크 -->
+                            <rect x="25" y="15" width="25" height="40" rx="4" />
+                            <!-- 변기 하부 -->
+                            <path d="M45 55 Q45 75 55 75 H75 Q85 75 85 55 Z" />
+                            <!-- 변기 시트 -->
+                            <ellipse cx="65" cy="52" rx="20" ry="6" fill="#10b981"/>
+                            <rect x="30" y="25" width="6" height="12" rx="1" fill="#fff" />
+                        </svg>
+                    </div>
+                    <h4 class="text-2xl font-black text-slate-800 mb-2">변기 교체 · 부속 수리</h4>
+                    <p class="text-slate-500 text-base leading-relaxed mb-4">
+                        금이 간 위험한 변기 교체 시공부터 끊임없이 소리 나는 물탱크 필밸브, 플러시 밸브 등 고장 난 내부 소모품 부속품 교체 수리까지 완벽히 해결!
+                    </p>
+                    <span class="mt-auto bg-emerald-100 text-emerald-600 font-extrabold px-4 py-1.5 rounded-full text-sm group-hover:bg-emerald-500 group-hover:text-white transition-colors">
+                        #변기교체 #부속수리
+                    </span>
+                </div>
+
+                <!-- 카드 4: 배관 고압세척 -->
+                <div class="bg-white border-4 border-rose-100 rounded-3xl p-6 shadow-xl hover:-translate-y-3 transition-all duration-300 flex flex-col items-center text-center group">
+                    <div class="w-24 h-24 bg-rose-100 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 animate-wiggle-hover">
+                        <!-- 강력한 고압 세척기 스프레이 건 SVG -->
+                        <svg viewBox="0 0 100 100" class="w-16 h-16 fill-rose-500">
+                            <rect x="20" y="40" width="40" height="15" rx="3" />
+                            <rect x="30" y="52" width="12" height="25" rx="2" transform="rotate(15 30 52)" />
+                            <!-- 고압 호스 -->
+                            <path d="M33 75 Q45 90 60 85" stroke="#f43f5e" stroke-width="6" fill="none" stroke-linecap="round"/>
+                            <!-- 발사되는 물살 -->
+                            <path d="M63 47 L85 35 M63 47 L90 47 M63 47 L85 60" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h4 class="text-2xl font-black text-slate-800 mb-2">배관 고압세척</h4>
+                    <p class="text-slate-500 text-base leading-relaxed mb-4">
+                        자주 막히는 고질적인 기름때 배관은 특수 초고압 세척기로 배관 속 유지를 모두 부수고 스케일링하여 아예 새 배관처럼 깨끗하게 청소해 드립니다.
+                    </p>
+                    <span class="mt-auto bg-rose-100 text-rose-600 font-extrabold px-4 py-1.5 rounded-full text-sm group-hover:bg-rose-500 group-hover:text-white transition-colors">
+                        #고압세척 #근본적해결
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTRO/WHY US SECTION: 왜 하수클린24일까? -->
+    <section id="about" class="bg-white py-16 md:py-24">
+        <div class="max-w-6xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <!-- 일러스트 영역 -->
+            <div class="relative flex justify-center">
+                <div class="absolute inset-0 bg-sky-200/40 rounded-[40px] rotate-3 -z-10"></div>
+                <div class="bg-gradient-to-tr from-sky-400 to-emerald-400 p-8 rounded-[40px] text-white shadow-2xl relative overflow-hidden max-w-md">
+                    <!-- 배경 데코 구름 -->
+                    <div class="absolute -top-10 -right-10 w-40 h-40 bg-white/20 rounded-full filter blur-lg"></div>
+                    
+                    <h5 class="text-3xl font-black mb-4">💡 바른 마음 배관 약속</h5>
+                    <p class="text-white/95 leading-relaxed text-lg mb-6">
+                        "하수구 일은 안 보인다고 대충대충 하면 반드시 금방 다시 막히게 됩니다. 저희 하수클린24는 배관 속 내시경으로 꼼꼼히 비추며, 고객님의 눈으로 완벽히 통수된 것을 확인시켜 드릴 때까지 철수하지 않습니다."
+                    </p>
+                    
+                    <div class="flex items-center gap-4 border-t-2 border-white/20 pt-6">
+                        <div class="w-12 h-12 bg-white rounded-full overflow-hidden flex items-center justify-center font-bold text-sky-500 text-2xl">
+                            👍
+                        </div>
+                        <div>
+                            <p class="font-extrabold text-lg">하수클린24 대표 엔지니어</p>
+                            <p class="text-sm text-white/85">배관 마스터 기술진 전원 출동 준비 완료</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 텍스트 설명 영역 -->
+            <div>
+                <span class="text-amber-500 text-lg font-extrabold tracking-widest block mb-2 font-mono">OUR RESOLUTION</span>
+                <h3 class="text-3xl md:text-4xl font-black text-slate-800 mb-6 leading-tight">
+                    바가지 요금 ZERO!<br>
+                    <span class="text-sky-500">눈으로 보는 안심 서비스</span>를 선물합니다.
+                </h3>
+                <p class="text-slate-600 text-lg leading-relaxed mb-8">
+                    전화만으로는 집집마다 다른 정확한 배관 구조나 이물질 상태를 전부 알기 어렵습니다. 
+                    하수클린24는 일단 출동하여 <strong class="text-sky-500">배관 현장을 꼼꼼하게 점검한 후 정직한 맞춤 견적</strong>을 먼저 산출해 드려요. 
+                    고객님의 동의 하에 작업을 진행하므로 불필요한 바가지 요금이 단 1원도 발생하지 않습니다!
+                </p>
+
+                <!-- 강점 리스트 -->
+                <ul class="space-y-4 font-bold text-lg text-slate-700">
+                    <li class="flex items-center gap-3">
+                        <span class="w-7 h-7 bg-amber-400 rounded-full flex items-center justify-center text-sm text-white shrink-0">✔</span>
+                        최첨단 배관 전문 내시경 카메라 기본 탑재 보유
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <span class="w-7 h-7 bg-amber-400 rounded-full flex items-center justify-center text-sm text-white shrink-0">✔</span>
+                        오물 넘침 및 위생 걱정 없는 철저한 청결/보양 보장
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <span class="w-7 h-7 bg-amber-400 rounded-full flex items-center justify-center text-sm text-white shrink-0">✔</span>
+                        작업 불가 시에는 출장비 0원, 비용을 청구하지 않습니다!
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE SECTION: 방문 견적 시뮬레이터 -->
+    <section id="estimate" class="bg-gradient-to-b from-sky-50 to-white py-16 md:py-24 relative z-10">
+        <div class="max-w-4xl mx-auto px-4">
+            <!-- 카드 형태의 컨테이너 -->
+            <div class="bg-white border-8 border-sky-100 rounded-[3rem] p-6 md:p-12 shadow-2xl relative overflow-hidden">
+                <!-- 상단 리본 -->
+                <div class="absolute top-0 right-0 bg-amber-400 text-slate-900 font-black px-6 md:px-8 py-2 rounded-bl-3xl text-xs md:text-base">
+                    💸 방문진단비 0원!
+                </div>
+
+                <div class="text-center mb-10 mt-4 md:mt-0">
+                    <h3 class="text-2xl md:text-4xl font-black text-slate-800 mb-4">
+                        뚝딱! <span class="text-sky-500">1분 간편 방문견적</span> 예약
+                    </h3>
+                    <p class="text-sm md:text-base text-slate-500 font-bold">
+                        현재 서울 · 경기 · 인천에서 겪고 계신 배관 상태를 선택해 주세요!
+                    </p>
+                </div>
+
+                <!-- 시뮬레이터 폼 시작 -->
+                <form id="estimate-form" onsubmit="handleFormSubmit(event)" class="space-y-8">
+                    <!-- 단계 1: 서비스 카테고리 다중 선택 (애니메이션 카드식 버튼) -->
+                    <div>
+                        <label class="block text-lg md:text-xl font-black text-slate-800 mb-4">
+                            1. 어떤 고민이 있으신가요? (중복 선택 가능!)
+                        </label>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+                            <!-- 싱크대 막힘 -->
+                            <label class="active-touch-scale relative border-4 border-slate-100 rounded-2xl p-3 md:p-4 flex flex-col items-center justify-center cursor-pointer hover:border-sky-300 transition-all select-none group has-[:checked]:border-sky-500 has-[:checked]:bg-sky-50/50">
+                                <input type="checkbox" name="services" value="싱크대 막힘" class="absolute top-3 right-3 w-5 h-5 accent-sky-500 cursor-pointer">
+                                <div class="text-2xl md:text-3xl mb-1 md:text-2xl group-hover:scale-110 transition-transform">🍳</div>
+                                <span class="font-bold text-sm md:text-base text-slate-700">싱크대 막힘</span>
+                            </label>
+
+                            <!-- 변기 막힘 -->
+                            <label class="active-touch-scale relative border-4 border-slate-100 rounded-2xl p-3 md:p-4 flex flex-col items-center justify-center cursor-pointer hover:border-sky-300 transition-all select-none group has-[:checked]:border-sky-500 has-[:checked]:bg-sky-50/50">
+                                <input type="checkbox" name="services" value="변기 막힘" class="absolute top-3 right-3 w-5 h-5 accent-sky-500 cursor-pointer">
+                                <div class="text-2xl md:text-3xl mb-1 md:text-2xl group-hover:scale-110 transition-transform">🚽</div>
+                                <span class="font-bold text-sm md:text-base text-slate-700">변기 막힘</span>
+                            </label>
+
+                            <!-- 수전 교체 -->
+                            <label class="active-touch-scale relative border-4 border-slate-100 rounded-2xl p-3 md:p-4 flex flex-col items-center justify-center cursor-pointer hover:border-sky-300 transition-all select-none group has-[:checked]:border-sky-500 has-[:checked]:bg-sky-50/50">
+                                <input type="checkbox" name="services" value="수전 교체" class="absolute top-3 right-3 w-5 h-5 accent-sky-500 cursor-pointer">
+                                <div class="text-2xl md:text-3xl mb-1 md:text-2xl group-hover:scale-110 transition-transform">💧</div>
+                                <span class="font-bold text-sm md:text-base text-slate-700">수전 교체</span>
+                            </label>
+
+                            <!-- 변기/세면대 교체 -->
+                            <label class="active-touch-scale relative border-4 border-slate-100 rounded-2xl p-3 md:p-4 flex flex-col items-center justify-center cursor-pointer hover:border-sky-300 transition-all select-none group has-[:checked]:border-sky-500 has-[:checked]:bg-sky-50/50">
+                                <input type="checkbox" name="services" value="도기 교체" class="absolute top-3 right-3 w-5 h-5 accent-sky-500 cursor-pointer">
+                                <div class="text-2xl md:text-3xl mb-1 md:text-2xl group-hover:scale-110 transition-transform">🛁</div>
+                                <span class="font-bold text-sm md:text-base text-slate-700">도기 교체</span>
+                            </label>
+
+                            <!-- 하수구 배수구 막힘 -->
+                            <label class="active-touch-scale relative border-4 border-slate-100 rounded-2xl p-3 md:p-4 flex flex-col items-center justify-center cursor-pointer hover:border-sky-300 transition-all select-none group has-[:checked]:border-sky-500 has-[:checked]:bg-sky-50/50">
+                                <input type="checkbox" name="services" value="하수구 배수막힘" class="absolute top-3 right-3 w-5 h-5 accent-sky-500 cursor-pointer">
+                                <div class="text-2xl md:text-3xl mb-1 md:text-2xl group-hover:scale-110 transition-transform">🕸</div>
+                                <span class="font-bold text-sm md:text-base text-slate-700">하수구 막힘</span>
+                            </label>
+
+                            <!-- 고압세척 -->
+                            <label class="active-touch-scale relative border-4 border-slate-100 rounded-2xl p-3 md:p-4 flex flex-col items-center justify-center cursor-pointer hover:border-sky-300 transition-all select-none group has-[:checked]:border-sky-500 has-[:checked]:bg-sky-50/50">
+                                <input type="checkbox" name="services" value="고압 세척" class="absolute top-3 right-3 w-5 h-5 accent-sky-500 cursor-pointer">
+                                <div class="text-2xl md:text-3xl mb-1 md:text-2xl group-hover:scale-110 transition-transform">🌀</div>
+                                <span class="font-bold text-sm md:text-base text-slate-700">고압 세척</span>
+                            </label>
+
+                            <!-- 배관 내시경 진단 -->
+                            <label class="active-touch-scale relative border-4 border-slate-100 rounded-2xl p-3 md:p-4 flex flex-col items-center justify-center cursor-pointer hover:border-sky-300 transition-all select-none group has-[:checked]:border-sky-500 has-[:checked]:bg-sky-50/50">
+                                <input type="checkbox" name="services" value="내시경 진단" class="absolute top-3 right-3 w-5 h-5 accent-sky-500 cursor-pointer">
+                                <div class="text-2xl md:text-3xl mb-1 md:text-2xl group-hover:scale-110 transition-transform">🎥</div>
+                                <span class="font-bold text-sm md:text-base text-slate-700">내시경 진단</span>
+                            </label>
+
+                            <!-- 기타 배관 수리 -->
+                            <label class="active-touch-scale relative border-4 border-slate-100 rounded-2xl p-3 md:p-4 flex flex-col items-center justify-center cursor-pointer hover:border-sky-300 transition-all select-none group has-[:checked]:border-sky-500 has-[:checked]:bg-sky-50/50">
+                                <input type="checkbox" name="services" value="기타 수리" class="absolute top-3 right-3 w-5 h-5 accent-sky-500 cursor-pointer">
+                                <div class="text-2xl md:text-3xl mb-1 md:text-2xl group-hover:scale-110 transition-transform">🛠</div>
+                                <span class="font-bold text-sm md:text-base text-slate-700">기타 수리</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 단계 2: 주소지 선택 및 상세정보 -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-lg font-black text-slate-800 mb-2">2. 고객님 성함</label>
+                            <input type="text" id="cust-name" required placeholder="예: 홍길동" class="w-full bg-slate-50 border-4 border-slate-100 focus:border-sky-400 focus:bg-white outline-none rounded-2xl px-4 py-3 font-bold transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-lg font-black text-slate-800 mb-2">3. 연락처</label>
+                            <input type="tel" id="cust-phone" required placeholder="예: 010-1234-5678" class="w-full bg-slate-50 border-4 border-slate-100 focus:border-sky-400 focus:bg-white outline-none rounded-2xl px-4 py-3 font-bold transition-all">
+                        </div>
+                    </div>
+
+                    <!-- 방문 희망일 및 지역 -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-lg font-black text-slate-800 mb-2">4. 서비스 제공 지역 (서울·경기·인천 동 단위까지만)</label>
+                            <input type="text" id="cust-loc" required placeholder="예: 서울 마포구 망원동 / 경기 부천시 역곡동" class="w-full bg-slate-50 border-4 border-slate-100 focus:border-sky-400 focus:bg-white outline-none rounded-2xl px-4 py-3 font-bold transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-lg font-black text-slate-800 mb-2">5. 방문 희망 일시</label>
+                            <select id="cust-time" class="w-full bg-slate-50 border-4 border-slate-100 focus:border-sky-400 focus:bg-white outline-none rounded-2xl px-4 py-3 font-bold transition-all">
+                                <option value="최대한 빠르게 (긴급 출동)">🚨 최대한 빠르게 (수도권 긴급 당일출동!)</option>
+                                <option value="오늘 안으로 편한 시간대">오늘 안으로 편한 시간에 방문</option>
+                                <option value="주말이나 공휴일 선호">주말 및 공휴일 희망</option>
+                                <option value="기사님과 전화로 예약 시간 협의">기사님과 전화 통화로 결정</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- 안내 코멘트 -->
+                    <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 text-amber-900 text-sm font-bold leading-relaxed">
+                        ⚠️ **안내 드립니다:** 하수구와 배관의 정확한 교체 및 뚫음 비용은 작업 환경과 관경, 깊이에 따라 현장 점검이 필수적입니다. 저희 하수클린24는 서울, 경기, 인천 지역 어디든 무료로 신속히 방문하여 현장을 상세히 점검 후 투명한 맞춤 견적을 제시해 드립니다!
+                    </div>
+
+                    <!-- 제출 버튼 -->
+                    <button type="submit" class="active-touch-scale w-full bg-sky-500 hover:bg-sky-600 text-white text-lg md:text-xl py-4 md:py-5 rounded-2xl font-black shadow-[0_6px_0_#0284c7] hover:shadow-[0_4px_0_#0284c7] active:translate-y-1 active:shadow-none transition-all flex items-center justify-center gap-3">
+                        ⚡ 수도권 1:1 무료 방문 현장진단·견적 신청하기
+                    </button>
+                </form>
+                <!-- 시뮬레이터 폼 끝 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- PROCESS SECTION: 진행 과정 로드맵 -->
+    <section id="process" class="bg-sky-50 py-16 md:py-24 relative">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-sky-500 text-lg font-extrabold tracking-widest block mb-2">FLOW</span>
+                <h3 class="text-3xl md:text-4xl font-black text-slate-800">
+                    전화 한 통이면 끝! 초간단 해결 과정
+                </h3>
+                <p class="text-slate-500 font-bold mt-2">쉽고 투명하고 빠르게 수도권 배관 걱정을 덜어드려요.</p>
+                <div class="w-16 h-1.5 bg-amber-400 rounded-full mx-auto mt-4"></div>
+            </div>
+
+            <!-- 프로세스 가로 타임라인 카드들 -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 relative">
+                <!-- 단계 1 -->
+                <div class="bg-white border-4 border-sky-100 rounded-3xl p-6 relative">
+                    <div class="absolute -top-6 left-6 w-12 h-12 bg-amber-400 text-slate-900 font-black rounded-full flex items-center justify-center text-xl shadow-md border-4 border-white">
+                        1
+                    </div>
+                    <h4 class="text-xl font-black text-slate-800 mt-2 mb-2">간편 접수 & 상담</h4>
+                    <p class="text-slate-500 text-sm leading-relaxed">
+                        전화(010-9540-9545) 또는 온라인 예약을 통해 24시간 언제든 편하게 접수하세요.
+                    </p>
+                </div>
+
+                <!-- 단계 2 -->
+                <div class="bg-white border-4 border-sky-100 rounded-3xl p-6 relative">
+                    <div class="absolute -top-6 left-6 w-12 h-12 bg-amber-400 text-slate-900 font-black rounded-full flex items-center justify-center text-xl shadow-md border-4 border-white">
+                        2
+                    </div>
+                    <h4 class="text-xl font-black text-slate-800 mt-2 mb-2">신속한 무료 현장진단</h4>
+                    <p class="text-slate-500 text-sm leading-relaxed">
+                        서울·경기·인천 각 지역의 엔지니어가 신속히 출동하여 최신 내시경으로 문제를 정밀 분석합니다.
+                    </p>
+                </div>
+
+                <!-- 단계 3 -->
+                <div class="bg-white border-4 border-sky-100 rounded-3xl p-6 relative">
+                    <div class="absolute -top-6 left-6 w-12 h-12 bg-amber-400 text-slate-900 font-black rounded-full flex items-center justify-center text-xl shadow-md border-4 border-white">
+                        3
+                    </div>
+                    <h4 class="text-xl font-black text-slate-800 mt-2 mb-2">대면 맞춤 견적 조율</h4>
+                    <p class="text-slate-500 text-sm leading-relaxed">
+                        작업 방식과 합리적인 비용을 상세히 설명 드리고, 고객님의 전폭적인 동의 후에 안심 시공을 개시합니다.
+                    </p>
+                </div>
+
+                <!-- 단계 4 -->
+                <div class="bg-white border-4 border-sky-100 rounded-3xl p-6 relative">
+                    <div class="absolute -top-6 left-6 w-12 h-12 bg-amber-400 text-slate-900 font-black rounded-full flex items-center justify-center text-xl shadow-md border-4 border-white">
+                        4
+                    </div>
+                    <h4 class="text-xl font-black text-slate-800 mt-2 mb-2">완벽 해결 및 A/S</h4>
+                    <p class="text-slate-500 text-sm leading-relaxed">
+                        속 시원하게 통수 및 수전·변기 조립을 완료한 뒤, 결과물을 함께 꼼꼼하게 확인시켜 드립니다.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER: 친절한 회사 정보 및 긴급 퀵 연락처 -->
+    <footer class="bg-slate-900 text-slate-400 py-12 border-t-8 border-sky-500">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+                <!-- 회사 브랜딩 -->
+                <div class="lg:col-span-2">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-10 h-10 bg-sky-500 rounded-full flex items-center justify-center text-2xl">
+                            💧
+                        </div>
+                        <h4 class="text-white text-2xl font-black tracking-tight">하수클린24</h4>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-4 max-w-sm">
+                        하수클린24는 하수구 막힘, 고압 세척, 싱크대 수리 및 변기 교체 등 수많은 배관 난공사를 전문으로 하는 베테랑 배관 케어 연합팀입니다. 속 썩이던 막힘 고민을 투명하고 깔끔하게 날려 드릴 것을 약속합니다.
+                    </p>
+                    <p class="text-lg font-black text-sky-400">
+                        📞 긴급 출동 문의: 010-9540-9545
+                    </p>
+                </div>
+
+                <!-- 빠른 메뉴 링크 -->
+                <div>
+                    <h5 class="text-white font-black text-lg mb-4">퀵 가이드 링크</h5>
+                    <ul class="space-y-2.5 font-bold">
+                        <li><a href="#services" class="hover:text-white transition-colors">하수구 · 변기 막힘 해결</a></li>
+                        <li><a href="#services" class="hover:text-white transition-colors">주방 · 욕실 수전교체</a></li>
+                        <li><a href="#services" class="hover:text-white transition-colors">변기 교체 및 부속수리</a></li>
+                        <li><a href="#services" class="hover:text-white transition-colors">배관 초고압 세척</a></li>
+                        <li><a href="#estimate" class="hover:text-white transition-colors">무료 출동방문 상담신청</a></li>
+                    </ul>
+                </div>
+
+                <!-- 정직 서약 및 운영시간 -->
+                <div>
+                    <h5 class="text-white font-black text-lg mb-4">서비스 운영안내</h5>
+                    <ul class="space-y-2.5 text-sm">
+                        <li>🕒 <strong class="text-slate-200">운영시간:</strong> 연중무휴 24시간 항시대기</li>
+                        <li>🚚 <strong class="text-slate-200">출동지역:</strong> 서울 · 경기 · 인천 전지역 연합팀 엔지니어 즉시 배차</li>
+                        <li>💸 <strong class="text-slate-200">견적비용:</strong> 100% 무료 현장방문 진단제 (미해결 시 0원 약속)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 하단 카피라이트 및 법적 표기 -->
+            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+                <div class="text-center md:text-left space-y-1">
+                    <p>© 하수클린24 All rights reserved.</p>
+                    <p>대표번호: 010-9540-9545 | 사업자 정보 및 주소는 현장 상담 시 안내 및 영수증 상세 표기됩니다.</p>
+                </div>
+                <div class="flex gap-4">
+                    <a href="#" class="hover:underline">개인정보처리방침</a>
+                    <span class="text-slate-700">|</span>
+                    <a href="#" class="hover:underline">이용약관</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 모바일 전용 하단 고정 전화걸기 퀵바 -->
+    <div class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md p-3 border-t-4 border-sky-500 flex gap-2 shadow-[0_-5px_15px_rgba(0,0,0,0.1)]">
+        <!-- 상담하기 시뮬레이터 바로가기 -->
+        <a href="#estimate" class="active-touch-scale w-1/3 bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-sm py-3.5 px-2 rounded-2xl flex items-center justify-center gap-1.5 transition-colors">
+            📝 견적예약
+        </a>
+        <!-- 초스피드 전화걸기 -->
+        <a href="tel:010-9540-9545" class="active-touch-scale w-2/3 bg-gradient-to-r from-sky-400 to-sky-500 hover:from-sky-500 hover:to-sky-600 text-white font-black text-base py-3.5 px-4 rounded-2xl flex items-center justify-center gap-2 shadow-[0_3px_0_#0284c7] active:translate-y-1 active:shadow-none transition-all">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 animate-bounce" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+            </svg>
+            010-9540-9545 전화걸기
+        </a>
+    </div>
+
+    <!-- CUSTOM SUCCESS MODAL: 귀여운 알림 모달창 (alert 대용) -->
+    <div id="success-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm hidden transition-opacity duration-300">
+        <div class="bg-white rounded-[2.5rem] border-8 border-sky-200 p-8 max-w-md w-full text-center relative shadow-2xl transform scale-95 transition-transform duration-300" id="modal-card">
+            
+            <!-- 귀여운 성공 캐릭터 그래픽 -->
+            <div class="w-24 h-24 bg-sky-100 rounded-full flex items-center justify-center mx-auto mb-6 animate-bounce">
+                <svg viewBox="0 0 100 100" class="w-16 h-16 fill-sky-500">
+                    <!-- 체크 마크 -->
+                    <path d="M20 50 L40 70 L80 30" stroke="#0ea5e9" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+
+            <h4 class="text-3xl font-black text-slate-800 mb-2" id="modal-title">접수 성공! 🌊</h4>
+            <p class="text-slate-500 font-bold mb-6 text-base leading-relaxed" id="modal-desc">
+                작성하신 정보가 하수클린24 본부로 안전하게 전송되었습니다. 확인 후 담당 기사님이 방문 협의 전화를 즉시 드리겠습니다!
+            </p>
+
+            <button onclick="closeModal()" class="w-full bg-amber-400 hover:bg-amber-500 text-slate-900 text-lg py-4 rounded-2xl font-black shadow-[0_4px_0_#d97706] active:translate-y-1 active:shadow-none transition-all">
+                확인했습니다! 👍
+            </button>
+        </div>
+    </div>
+
+    <!-- 스크립트 파일들 -->
+    <script>
+        // 둥실둥실 물방울 배경 제어 스크립트
+        function createBubble() {
+            const container = document.getElementById('bubble-container');
+            if(!container) return;
+            
+            const bubble = document.createElement('div');
+            bubble.classList.add('bubble');
+            
+            // 랜덤 사이즈 (15px ~ 45px)
+            const size = Math.random() * 30 + 15;
+            bubble.style.width = `${size}px`;
+            bubble.style.height = `${size}px`;
+            
+            // 랜덤 가로 시작 위치 (0% ~ 100%)
+            bubble.style.left = `${Math.random() * 100}%`;
+            
+            // 랜덤 딜레이 및 재생 속도
+            const duration = Math.random() * 6 + 6; // 6s ~ 12s
+            bubble.style.animationDuration = `${duration}s`;
+            
+            container.appendChild(bubble);
+            
+            // 애니메이션이 끝나면 리소스 절약을 위해 요소 제거
+            setTimeout(() => {
+                bubble.remove();
+            }, duration * 1000);
+        }
+
+        // 초기 물방울 주기적 생성
+        setInterval(createBubble, 1200);
+
+        // 간편 방문 예약 견적 시뮬레이터 폼 제출 이벤트 핸들러
+        function handleFormSubmit(event) {
+            event.preventDefault(); // 기본 폼 이동 방지
+
+            // 선택된 하수 고민 서비스 수집
+            const selectedServices = [];
+            const checkboxes = document.querySelectorAll('input[name="services"]:checked');
+            checkboxes.forEach((cb) => {
+                selectedServices.push(cb.value);
+            });
+
+            // 값 검증
+            if (selectedServices.length === 0) {
+                // 커스텀 모달로 에러 띄우기
+                openModal("고민을 선택해주세요! 🤔", "현재 점검이 필요한 문제(변기, 수전, 싱크대 등)를 최소 1개 이상 골라주셔야 수도권 무료 방문 견적 요청이 가능해요.");
+                return;
+            }
+
+            const name = document.getElementById('cust-name').value;
+            const phone = document.getElementById('cust-phone').value;
+            const loc = document.getElementById('cust-loc').value;
+            const time = document.getElementById('cust-time').value;
+
+            // 성공 텍스트 빌드
+            const detailText = `
+                <strong class="text-sky-500">[${selectedServices.join(', ')}]</strong> 서비스에 대한 <br> 
+                방문 견적 예약이 정상적으로 접수되었습니다. <br><br>
+                👤 성함: ${name}님<br>
+                📍 위치: ${loc}<br>
+                📅 시간: ${time}<br><br>
+                적어주신 <strong>${phone}</strong> 번호로 서울·경기·인천 지역 기사님이 곧바로 전화를 올려, 방문 일정을 정확하게 조율해 드리겠습니다!
+            `;
+
+            openModal("방문 예약 완료! 🎉", detailText);
+            
+            // 폼 초기화
+            document.getElementById('estimate-form').reset();
+        }
+
+        // 모달창 켜기 함수
+        function openModal(title, contentHTML) {
+            const modal = document.getElementById('success-modal');
+            const card = document.getElementById('modal-card');
+            const mTitle = document.getElementById('modal-title');
+            const mDesc = document.getElementById('modal-desc');
+
+            mTitle.innerHTML = title;
+            mDesc.innerHTML = contentHTML;
+
+            modal.classList.remove('hidden');
+            // 애니메이션 효과
+            setTimeout(() => {
+                card.classList.remove('scale-95');
+                card.classList.add('scale-100');
+            }, 10);
+        }
+
+        // 모달창 끄기 함수
+        function closeModal() {
+            const modal = document.getElementById('success-modal');
+            const card = document.getElementById('modal-card');
+
+            card.classList.remove('scale-100');
+            card.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 150);
+        }
+    </script>
+</body>
+</html>
